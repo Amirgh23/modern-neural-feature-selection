@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071d2a" />
+    <title>MNFS Experiment Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">EXPERIMENT REPORT · 2026</p>
+          <h1>Neural Feature Selection</h1>
+          <p class="subtitle">A concise model-performance dashboard by <strong>Amirreza Ghafarian</strong>.</p>
+        </div>
+        <span class="status"><i></i> RUN COMPLETED</span>
+      </header>
+
+      <section class="metrics" aria-label="Test metrics">
+        <article><span>Test accuracy</span><strong id="accuracy">—</strong><small>Held-out test set</small></article>
+        <article><span>F1 score</span><strong id="f1">—</strong><small>Positive class balance</small></article>
+        <article><span>ROC-AUC</span><strong id="auc">—</strong><small>Ranking performance</small></article>
+        <article><span>Selected features</span><strong id="features">—</strong><small>From 41 inputs</small></article>
+      </section>
+
+      <section class="grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">BILSTM</p><h2>Validation loss</h2></div><span id="loss-change"></span></div>
+          <canvas id="loss-chart" aria-label="Validation loss chart" role="img"></canvas>
+          <div class="axis"><span>Epoch 1</span><span id="last-epoch"></span></div>
+        </article>
+        <article class="panel selection-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PSO + MLP</p><h2>Feature subset</h2></div><span class="score" id="selection-score"></span></div>
+          <p class="muted">The selected columns are used as the input sequence for the BiLSTM classifier.</p>
+          <div class="feature-grid" id="feature-grid"></div>
+          <p class="footnote"><span class="dot selected"></span> selected <span class="dot"></span> excluded</p>
+        </article>
+      </section>
+
+      <section class="method panel">
+        <div><p class="eyebrow">PIPELINE</p><h2>From MATLAB experiment to modern ML workflow</h2></div>
+        <ol><li>Stratified 70 / 15 / 15 split</li><li>PSO selects relevant features</li><li>BiLSTM trains with early stopping</li><li>Metrics evaluated on held-out data</li></ol>
+      </section>
+
+      <article class="paper" style="max-width:none;width:100%">
+        <section class="paper-intro">
+          <p class="eyebrow">RESEARCH ARTICLE</p>
+          <h2>Feature Selection and Bidirectional LSTM Classification for a Binary Tabular Dataset</h2>
+          <div class="authors">
+            <p><strong>Mojtaba Ghafarian</strong> · M.Sc. in Network Security and Cryptography · Imam Reza University, Mashhad</p>
+            <p><strong>Amirreza Ghafarian</strong> · M.Sc. Student in Artificial Intelligence and Robotics · Islamic Azad University</p>
+          </div>
+          <p class="abstract"><strong>Abstract.</strong> This work presents a reproducible machine-learning workflow for binary prediction from a normalized tabular dataset. A particle swarm optimization (PSO) procedure searches for a compact subset of predictive variables, while a bidirectional long short-term memory network (BiLSTM) performs the final classification. On the held-out test split, the selected-feature BiLSTM achieved <strong>83.3% accuracy</strong>, an <strong>F1 score of 0.713</strong>, and <strong>ROC-AUC of 0.875</strong>. The results show that a reduced feature representation can preserve useful discriminative information while offering a clearer and more efficient experimental pipeline.</p>
+          <p class="keywords"><strong>Keywords</strong> Particle Swarm Optimization · Feature Selection · BiLSTM · Binary Classification · Deep Learning · Reproducible Research</p>
+        </section>
+
+        <nav class="contents" aria-label="Article contents">
+          <span>IN THIS PAPER</span>
+          <a href="#introduction">Introduction</a><a href="#methodology">Methodology</a><a href="#evidence">Original evidence</a><a href="#results">Results</a><a href="#discussion">Discussion</a>
+        </nav>
+
+        <section class="prose-section" id="introduction">
+          <div class="section-label"><span>01</span><p>INTRODUCTION</p></div>
+          <div class="prose-body">
+            <h3>Why feature selection still matters in neural learning</h3>
+            <p>High-dimensional inputs often contain redundant, weakly informative, or noisy variables. Feeding every available variable to a neural model may increase computational cost and make the learned decision process harder to interpret. Feature selection addresses this problem by identifying a smaller representation that preserves the most useful predictive information.</p>
+            <p>This study modernizes an earlier MATLAB investigation that combined population-based feature search with neural prediction. The new implementation separates data preparation, selection, training, and evaluation into reproducible Python modules. It also replaces the original regression-style interpretation of a binary target with classification metrics that better describe the task.</p>
+            <aside><strong>Research objective</strong><br />Determine whether a PSO-selected subset of the 41 available variables can support reliable binary classification using a modern bidirectional recurrent network.</aside>
+            <h4>Primary contributions</h4>
+            <ul><li>A leakage-safe and reproducible experimental protocol.</li><li>A binary PSO objective balancing predictive quality and subset size.</li><li>A PyTorch BiLSTM classifier with regularization and early stopping.</li><li>A transparent comparison between legacy MATLAB evidence and the modern implementation.</li></ul>
+          </div>
+        </section>
+        <section class="paper-grid" id="methodology">
+          <div><p class="section-number">01 / DATA</p><h3>Dataset and protocol</h3><p>The experiment uses 1,000 observations with 41 input variables and one binary target column. The data were separated with a stratified 70/15/15 train, validation, and test split. Standardization was fitted only on training data, preventing information leakage.</p></div>
+          <div><p class="section-number">02 / SELECTION</p><h3>PSO-based feature selection</h3><p>Each particle represents a binary feature mask. Candidate subsets are evaluated through three-fold stratified cross-validation using a compact neural classifier. The optimization rewards predictive accuracy and lightly penalizes large subsets. The final search retained 17 of 41 features.</p></div>
+          <div><p class="section-number">03 / MODEL</p><h3>Bidirectional sequence learning</h3><p>The selected variables are supplied to a PyTorch BiLSTM with 64 hidden units per direction, dropout regularization, AdamW optimization, binary cross-entropy loss, and validation-based early stopping. The recurrent encoder models interactions across the selected feature order.</p></div>
+          <div><p class="section-number">04 / EVALUATION</p><h3>Meaningful classification metrics</h3><p>Unlike the original regression-style calculation, this implementation evaluates a binary target with accuracy, F1, and ROC-AUC. Accuracy measures correctness; F1 balances precision and recall; and ROC-AUC measures ranking quality across thresholds.</p></div>
+        </section>
+
+        <section class="architecture">
+          <p class="section-number">EXPERIMENT CONFIGURATION</p>
+          <div class="table-wrap"><table><thead><tr><th>Stage</th><th>Configuration</th><th>Purpose</th></tr></thead><tbody><tr><td>Data split</td><td>70% train · 15% validation · 15% test</td><td>Unbiased held-out evaluation</td></tr><tr><td>Feature search</td><td>Binary PSO · 4 particles · 3 iterations</td><td>Compact CPU-feasible search</td></tr><tr><td>Fitness model</td><td>MLP (32, 16) · 3-fold CV</td><td>Estimate subset utility</td></tr><tr><td>Final model</td><td>BiLSTM · 64 units × 2 directions</td><td>Learn interactions across features</td></tr><tr><td>Optimization</td><td>AdamW · BCE loss · 50 epochs</td><td>Stable regularized training</td></tr></tbody></table></div>
+        </section>
+
+        <section class="evidence" id="evidence">
+          <div class="section-title"><p class="eyebrow">ORIGINAL EXPERIMENT</p><h3>From MATLAB prototype to reproducible research</h3><p>The screenshots below are preserved as primary visual evidence from the 2022 MATLAB implementation. They document both the original LSTM training behavior and the CSAFS optimization output that motivated this rewrite.</p></div>
+          <figure class="wide-figure"><button class="image-button" data-image="assets/original-lstm-training.png" aria-label="Open original LSTM training screenshot"><img src="assets/original-lstm-training.png" alt="Original MATLAB LSTM training progress with RMSE and loss curves" loading="lazy" /></button><figcaption><b>Figure 1.</b> Original MATLAB LSTM training progress. RMSE and loss decrease across 100 epochs, demonstrating convergence in the legacy experiment.</figcaption></figure>
+          <figure class="wide-figure"><button class="image-button" data-image="assets/original-csafs-results.png" aria-label="Open original CSAFS result screenshot"><img src="assets/original-csafs-results.png" alt="Original MATLAB CSAFS optimization with MAE and accuracy figures" loading="lazy" /></button><figcaption><b>Figure 2.</b> Original feature-selection experiment. The MATLAB plots report declining error and increasing optimization accuracy over 25 iterations.</figcaption></figure>
+        </section>
+
+        <section class="results-section" id="results">
+          <div class="section-label"><span>02</span><p>RESULTS</p></div>
+          <div class="prose-body"><h3>A compact subset with strong ranking performance</h3><p>The PSO search retained 17 variables, reducing the input space by <strong>58.5%</strong>. The final model correctly classified 83.3% of unseen test samples. Its ROC-AUC of 0.875 indicates strong separation between classes across decision thresholds, while the F1 score of 0.713 provides a more conservative view of positive-class performance.</p><div class="result-bars"><div><label>Accuracy <b>83.3%</b></label><i><span style="width:83.3%"></span></i></div><div><label>F1 score <b>71.3%</b></label><i><span style="width:71.3%"></span></i></div><div><label>ROC-AUC <b>87.5%</b></label><i><span style="width:87.5%"></span></i></div><div><label>Feature reduction <b>58.5%</b></label><i><span style="width:58.5%"></span></i></div></div></div>
+        </section>
+
+        <section class="findings" id="discussion"><div><p class="eyebrow">DISCUSSION</p><h3>Interpretation</h3></div><div><p>The model separates the two target classes substantially better than chance. Validation loss declined from 0.685 to 0.372 during the 50-epoch run, a 45.7% reduction that supports stable learning rather than immediate overfitting.</p><p>The gap between accuracy and F1 reflects the uneven class distribution—686 negative and 314 positive observations—and reinforces the importance of multi-metric reporting. The result is promising, but it should be interpreted as experimental evidence rather than a definitive benchmark.</p></div></section>
+        <section class="limitations"><p class="section-number">LIMITATIONS, ETHICS, AND REPRODUCIBILITY</p><p>These figures come from one seeded experiment using a compact PSO search (4 particles, 3 iterations), selected to keep the workflow practical on a CPU. A publication-grade study should repeat the search over several seeds, tune hyperparameters independently, compare against logistic regression, gradient boosting and non-recurrent neural baselines, and report confidence intervals. The dataset contains no documented feature semantics, so causal or domain-specific claims cannot be made. The source code, dataset, tests, and commands are included in this repository for reproducibility.</p></section>
+
+        <section class="citation"><div><p class="eyebrow">SUGGESTED CITATION</p><p>Ghafarian, M., &amp; Ghafarian, A. (2026). <em>Feature Selection and Bidirectional LSTM Classification for a Binary Tabular Dataset</em>. Modern Neural Feature Selection Research Project.</p></div><div><p class="eyebrow">CORRESPONDENCE</p><p>Research code and experiment documentation are maintained by the authors in this repository.</p></div></section>
+      </article>
+
+      <dialog id="image-dialog"><button id="close-dialog" aria-label="Close image">Close ×</button><img id="dialog-image" alt="Expanded research figure" /></dialog>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
