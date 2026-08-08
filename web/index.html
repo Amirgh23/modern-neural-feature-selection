@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#071d2a" />
     <title>MNFS Experiment Dashboard</title>
     <link rel="stylesheet" href="styles.css" />
+    <style>.repo-link{display:inline-block;margin-top:18px;color:#06251d;background:#22d3a7;border-radius:999px;padding:10px 15px;text-decoration:none;font-size:.78rem;font-weight:900;letter-spacing:.02em;transition:transform .2s ease,box-shadow .2s ease}.repo-link:hover{transform:translateY(-2px);box-shadow:0 8px 25px #22d3a744}.citation-link{color:#22d3a7;text-decoration:none}.citation-link:hover{text-decoration:underline}</style>
   </head>
   <body>
     <main class="shell">
@@ -14,6 +15,7 @@
           <p class="eyebrow">EXPERIMENT REPORT · 2026</p>
           <h1>Neural Feature Selection</h1>
           <p class="subtitle">A concise model-performance dashboard by <strong>Amirreza Ghafarian</strong>.</p>
+          <a class="repo-link" href="https://github.com/Amirgh23/modern-neural-feature-selection" target="_blank" rel="noopener">View source repository ↗</a>
         </div>
         <span class="status"><i></i> RUN COMPLETED</span>
       </header>
@@ -98,7 +100,7 @@
         <section class="findings" id="discussion"><div><p class="eyebrow">DISCUSSION</p><h3>Interpretation</h3></div><div><p>The model separates the two target classes substantially better than chance. Validation loss declined from 0.685 to 0.372 during the 50-epoch run, a 45.7% reduction that supports stable learning rather than immediate overfitting.</p><p>The gap between accuracy and F1 reflects the uneven class distribution—686 negative and 314 positive observations—and reinforces the importance of multi-metric reporting. The result is promising, but it should be interpreted as experimental evidence rather than a definitive benchmark.</p></div></section>
         <section class="limitations"><p class="section-number">LIMITATIONS, ETHICS, AND REPRODUCIBILITY</p><p>These figures come from one seeded experiment using a compact PSO search (4 particles, 3 iterations), selected to keep the workflow practical on a CPU. A publication-grade study should repeat the search over several seeds, tune hyperparameters independently, compare against logistic regression, gradient boosting and non-recurrent neural baselines, and report confidence intervals. The dataset contains no documented feature semantics, so causal or domain-specific claims cannot be made. The source code, dataset, tests, and commands are included in this repository for reproducibility.</p></section>
 
-        <section class="citation"><div><p class="eyebrow">SUGGESTED CITATION</p><p>Ghafarian, M., &amp; Ghafarian, A. (2026). <em>Feature Selection and Bidirectional LSTM Classification for a Binary Tabular Dataset</em>. Modern Neural Feature Selection Research Project.</p></div><div><p class="eyebrow">CORRESPONDENCE</p><p>Research code and experiment documentation are maintained by the authors in this repository.</p></div></section>
+        <section class="citation"><div><p class="eyebrow">SUGGESTED CITATION</p><p>Ghafarian, M., &amp; Ghafarian, A. (2026). <em>Feature Selection and Bidirectional LSTM Classification for a Binary Tabular Dataset</em>. Modern Neural Feature Selection Research Project.</p></div><div><p class="eyebrow">CORRESPONDENCE</p><p>Research code and experiment documentation are maintained by the authors in <a class="citation-link" href="https://github.com/Amirgh23/modern-neural-feature-selection" target="_blank" rel="noopener">the public GitHub repository ↗</a>.</p></div></section>
       </article>
 
       <dialog id="image-dialog"><button id="close-dialog" aria-label="Close image">Close ×</button><img id="dialog-image" alt="Expanded research figure" /></dialog>
